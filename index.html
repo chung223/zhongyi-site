@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>鐘意｜好看的桌面時鐘與發表計時</title>
+<meta name="description" content="把 iPhone、iPad 立在桌上，就是一座好看的時鐘。54 款鐘面，天黑會自己點燈；還有給簡報、比賽用的發表計時。">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EDEAE3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151A18" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://chung223.github.io/zhongyi-site/">
+<link rel="icon" href="assets/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="鐘意">
+<meta property="og:title" content="鐘意｜好看的桌面時鐘與發表計時">
+<meta property="og:description" content="54 款鐘面，天黑會自己點燈。iPhone、iPad、Apple Watch。">
+<meta property="og:url" content="https://chung223.github.io/zhongyi-site/">
+<meta property="og:image" content="https://chung223.github.io/zhongyi-site/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root {
+  --bg-l: #EDEAE3; --bg-d: #151A18;
+  --card-l: #F7F5F0; --card-d: #1E2623;
+  --ink-l: #23302C; --ink-d: #ECE7DD;
+  --sub-l: #5C6964; --sub-d: #9AA39D;
+  --line-l: rgb(35 48 44 / .12); --line-d: rgb(236 231 221 / .10);
+  --teal-l: #4F7A74; --teal-d: #8FB0AB;
+  --warm-l: #B5653C; --warm-d: #D4845A;
+  --bg: var(--bg-l); --card: var(--card-l); --ink: var(--ink-l); --sub: var(--sub-l); --line: var(--line-l); --teal: var(--teal-l); --warm: var(--warm-l);
+  @media (prefers-color-scheme: dark) {
+    --bg: var(--bg-d); --card: var(--card-d); --ink: var(--ink-d); --sub: var(--sub-d); --line: var(--line-d); --teal: var(--teal-d); --warm: var(--warm-d);
+  }
+  @supports (color: light-dark(white, black)) {
+    --bg: light-dark(var(--bg-l), var(--bg-d)); --card: light-dark(var(--card-l), var(--card-d));
+    --ink: light-dark(var(--ink-l), var(--ink-d)); --sub: light-dark(var(--sub-l), var(--sub-d));
+    --line: light-dark(var(--line-l), var(--line-d)); --teal: light-dark(var(--teal-l), var(--teal-d)); --warm: light-dark(var(--warm-l), var(--warm-d));
+  }
+  color-scheme: light dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.75 -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; overflow-wrap: anywhere; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--teal); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-left)) 0 max(20px, env(safe-area-inset-right)); }
+h1, h2, h3 { font-family: ui-rounded, "SF Pro Rounded", -apple-system, "PingFang TC", sans-serif; line-height: 1.25; margin: 0; text-wrap: balance; word-break: keep-all; }
+p { margin: 0; text-wrap: pretty; }
+
+header.hero { padding: 56px 0 24px; text-align: center; }
+.icon { width: 84px; height: 84px; border-radius: 19px; margin: 0 auto 18px; box-shadow: 0 6px 20px rgb(0 0 0 / .16); }
+h1 { font-size: clamp(2.4rem, 7vw, 3.6rem); letter-spacing: .04em; }
+.lead { font-size: clamp(1.1rem, 3vw, 1.35rem); color: var(--sub); margin-top: 10px; }
+.soon { display: inline-block; margin-top: 22px; padding: 10px 22px; border-radius: 999px; background: var(--teal); color: var(--bg); font-weight: 700; }
+.devices { color: var(--sub); font-size: .92rem; margin-top: 12px; }
+.trio { display: flex; justify-content: center; align-items: flex-end; gap: clamp(10px, 3vw, 28px); margin: 40px auto 0; max-width: 760px; }
+.trio img { width: 30%; border-radius: clamp(14px, 3vw, 28px); border: 1px solid var(--line); box-shadow: 0 14px 40px rgb(0 0 0 / .18); }
+.trio img:nth-child(2) { width: 34%; }
+
+section { padding: 64px 0 0; }
+h2 { font-size: clamp(1.6rem, 4.5vw, 2.2rem); }
+.sec-lead { color: var(--sub); margin-top: 8px; max-width: 34em; }
+
+.gallery { list-style: none; margin: 28px 0 0; padding: 4px max(20px, calc((100vw - 1000px) / 2)) 18px; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain; scroll-padding-inline: 20px; }
+.gallery li { flex: 0 0 min(46vw, 210px); scroll-snap-align: start; }
+.gallery figure { margin: 0; }
+.gallery img { border-radius: 18px; border: 1px solid var(--line); background: var(--card); }
+.gallery figcaption { margin-top: 8px; font-size: .92rem; color: var(--sub); text-align: center; white-space: nowrap; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 28px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 24px; }
+.card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+.card p, .card li { color: var(--sub); }
+.card ul { margin: 0; padding-left: 1.2em; }
+
+.split { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; margin-top: 28px; }
+@media (min-width: 760px) { .split { grid-template-columns: 1.1fr .9fr; } }
+.split .shots { display: flex; gap: 14px; justify-content: center; align-items: center; }
+.split .shots img { border: 1px solid var(--line); box-shadow: 0 10px 30px rgb(0 0 0 / .16); }
+.split .shots .phone { width: min(44%, 220px); border-radius: 22px; }
+.split .shots .watch { width: min(30%, 150px); border-radius: 26px; }
+.steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.steps li { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; }
+.steps b { display: block; }
+.steps span { color: var(--sub); }
+
+.price { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 28px; }
+.price .card.paid { border-color: color-mix(in srgb, var(--warm) 45%, transparent); }
+.tag { display: inline-block; font-size: .85rem; font-weight: 700; color: var(--warm); margin-bottom: 4px; }
+
+footer { margin-top: 80px; padding: 28px 0 calc(36px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); color: var(--sub); font-size: .92rem; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 10px; }
+footer a { display: inline-block; padding: 6px 0; }
+
+@media (prefers-reduced-motion: no-preference) { .gallery { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <img class="icon" src="assets/icon.webp" alt="" width="256" height="256">
+    <h1>鐘意</h1>
+    <p class="lead">立在桌上，就是一座好看的時鐘</p>
+    <span class="soon">即將在 App Store 上架</span>
+    <p class="devices">iPhone・iPad・Apple Watch</p>
+    <div class="trio">
+      <img src="assets/alishan.webp" alt="阿里山霧林鐘面：紙雕的樹林與雲海" width="540" height="1174">
+      <img src="assets/pagoda.webp" alt="龍虎塔鐘面：夜晚點燈的雙塔與倒影" width="540" height="1174" fetchpriority="high">
+      <img src="assets/lantern.webp" alt="山城天燈鐘面：傍晚的山城與天燈" width="540" height="1174">
+    </div>
+  </div>
+</header>
+
+<main>
+<section aria-labelledby="faces">
+  <div class="wrap">
+    <h2 id="faces">54 款鐘面</h2>
+    <p class="sec-lead">紙雕風景天黑會自己點燈，有的還會跟著當地天氣下雨、起霧。很多鐘面點一下會有反應。</p>
+  </div>
+  <ul class="gallery" tabindex="0" role="list" aria-label="鐘面一覽，可左右捲動">
+      <li><figure><img src="assets/harbor.webp" alt="港灣燈塔鐘面" width="540" height="1174" loading="lazy"><figcaption>港灣燈塔</figcaption></figure></li>
+      <li><figure><img src="assets/taipei.webp" alt="台北 101鐘面" width="540" height="1174" loading="lazy"><figcaption>台北 101</figcaption></figure></li>
+      <li><figure><img src="assets/duoliang.webp" alt="多良車站鐘面" width="540" height="1174" loading="lazy"><figcaption>多良車站</figcaption></figure></li>
+      <li><figure><img src="assets/nightmarket.webp" alt="夜市街景鐘面" width="540" height="1174" loading="lazy"><figcaption>夜市街景</figcaption></figure></li>
+      <li><figure><img src="assets/onsen.webp" alt="溫泉湯屋鐘面" width="540" height="1174" loading="lazy"><figcaption>溫泉湯屋</figcaption></figure></li>
+      <li><figure><img src="assets/shibuya.webp" alt="澀谷鐘面" width="540" height="1174" loading="lazy"><figcaption>澀谷</figcaption></figure></li>
+      <li><figure><img src="assets/splitflap.webp" alt="車站翻牌鐘面" width="540" height="1174" loading="lazy"><figcaption>車站翻牌</figcaption></figure></li>
+      <li><figure><img src="assets/metro-tw.webp" alt="捷運站鐘面" width="540" height="1174" loading="lazy"><figcaption>捷運站</figcaption></figure></li>
+      <li><figure><img src="assets/walk.webp" alt="小綠人鐘面" width="540" height="1174" loading="lazy"><figcaption>小綠人</figcaption></figure></li>
+      <li><figure><img src="assets/nixie.webp" alt="輝光管鐘面" width="540" height="1174" loading="lazy"><figcaption>輝光管</figcaption></figure></li>
+      <li><figure><img src="assets/vinyl.webp" alt="黑膠唱盤鐘面" width="540" height="1174" loading="lazy"><figcaption>黑膠唱盤</figcaption></figure></li>
+      <li><figure><img src="assets/bubble-tea.webp" alt="珍珠奶茶鐘面" width="540" height="1174" loading="lazy"><figcaption>珍珠奶茶</figcaption></figure></li>
+      <li><figure><img src="assets/flip.webp" alt="翻頁鐘鐘面" width="540" height="1174" loading="lazy"><figcaption>翻頁鐘</figcaption></figure></li>
+      <li><figure><img src="assets/fan-dial.webp" alt="扇形盤鐘面" width="540" height="1174" loading="lazy"><figcaption>扇形盤</figcaption></figure></li>
+  </ul>
+</section>
+
+<section aria-labelledby="handy">
+  <div class="wrap">
+    <h2 id="handy">放在桌上、床頭都好用</h2>
+    <div class="cards">
+      <div class="card"><h3>想看什麼自己開</h3><p>秒數、日期、電量、24 小時制，都可以開關。</p></div>
+      <div class="card"><h3>倒數日與上班進度</h3><p>離重要的日子還有幾天、今天過了多少，放在角落就看得到。</p></div>
+      <div class="card"><h3>夜裡不刺眼</h3><p>晚上十點到早上六點自動變暗，螢幕也可以一直亮著。</p></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="timer">
+  <div class="wrap">
+    <h2 id="timer">發表計時</h2>
+    <p class="sec-lead">給簡報、比賽、課堂報告用。</p>
+    <div class="split">
+      <ol class="steps">
+        <li><b>一段一段排好時間</b><span>報告、問答、換場，各自幾分鐘。</span></li>
+        <li><b>快到了會提醒</b><span>畫面變色、震動、聲音，時間到一眼就知道。</span></li>
+        <li><b>用手錶遙控</b><span>站在台上也能暫停、加一分鐘、跳下一段。</span></li>
+        <li><b>另一台當大螢幕</b><span>把另一台 iPhone、iPad 放在講者面前顯示時間。</span></li>
+        <li><b>番茄鐘</b><span>專注 25 分、休息 5 分，也可以自己調。</span></li>
+      </ol>
+      <div class="shots">
+        <img class="phone" src="assets/timer.webp" alt="計時畫面：剩下 1 分 48 秒，快到了" width="540" height="1174" loading="lazy">
+        <img class="watch" src="assets/watch.webp" alt="Apple Watch 上的港灣燈塔鐘面" width="416" height="496" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="price">
+  <div class="wrap">
+    <h2 id="price">價格</h2>
+    <div class="price">
+      <div class="card"><span class="tag" style="color:var(--teal)">免費</span><h3>下載就能用</h3><ul><li>15 款鐘面</li><li>秒數、天氣、倒數日等全部設定</li><li>單段計時與番茄鐘</li></ul></div>
+      <div class="card paid"><span class="tag">解鎖全部</span><h3>只付一次，不是訂閱</h3><ul><li>全部 54 款鐘面，以後新增的也算</li><li>多段、分組的發表計時</li><li>手錶遙控、多台當螢幕</li><li>可家人共享；鎖著的鐘面都能先試看</li></ul></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="頁尾">
+      <a href="https://chung223.github.io/zhongyi-privacy/">隱私政策</a>
+      <a href="https://github.com/chung223/zhongyi-privacy/issues">問題回報</a>
+    </nav>
+    <p>沒有帳號、沒有廣告，開發者不收集任何資料。</p>
+    <p>© 2026 鐘意</p>
+  </div>
+</footer>
+</body>
+</html>
