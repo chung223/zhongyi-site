@@ -53,7 +53,9 @@ p { margin: 0; text-wrap: pretty; }
 
 /* ── 主視覺：滿版紙雕＋會走的時間＋天黑點燈 ── */
 .hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: #1B2733; color: #fff; isolation: isolate; }
-.stage { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: max(100vw, calc(100svh * 16 / 9)); aspect-ratio: 16 / 9; container-type: size; }
+.stage { position: absolute; z-index: 0; left: 50%; top: 50%; translate: -50% -50%; width: max(100vw, calc(100svh * 16 / 9)); aspect-ratio: 16 / 9; container-type: size; }
+/* 比 16:9 還扁的視窗：圖靠上對齊，只裁下緣（下緣本來就被品牌區蓋住），時間才不會被切到 */
+@media (min-aspect-ratio: 16/9) { .stage { top: 0; translate: -50% 0; } }
 @media (max-aspect-ratio: 5/4) {
   .stage { top: 0; translate: -50% 0; width: max(100vw, calc(100svh * 9 / 16)); aspect-ratio: 9 / 16; }
 }
@@ -64,8 +66,8 @@ p { margin: 0; text-wrap: pretty; }
 .clock i { font-style: normal; margin-inline: -.06em; }
 .clock small { display: block; font-size: max(calc(var(--s) * .2cqw), 11px); margin-top: .7em; letter-spacing: .08em; opacity: .82; }
 .hero[data-swap] .clock { opacity: 0; }
-.scrim { position: absolute; inset: auto 0 0 0; height: 58%; background: linear-gradient(to top, rgb(12 18 22 / .82) 0%, rgb(12 18 22 / .5) 38%, transparent 100%); pointer-events: none; }
-.brand { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 0 calc(34px + env(safe-area-inset-bottom)); }
+.scrim { position: absolute; z-index: 1; inset: auto 0 0 0; height: 58%; background: linear-gradient(to top, rgb(12 18 22 / .82) 0%, rgb(12 18 22 / .5) 38%, transparent 100%); pointer-events: none; }
+.brand { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 0 0 calc(34px + env(safe-area-inset-bottom)); }
 .brand .wrap { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 22px 28px; }
 .name { display: flex; align-items: center; gap: 16px; }
 .name img { width: 68px; height: 68px; border-radius: 16px; box-shadow: 0 6px 22px rgb(0 0 0 / .35); }
@@ -90,7 +92,9 @@ h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); letter-spacing: .06em; color: #F6F1E
   .dials { width: 100%; justify-items: stretch; gap: 8px; }
   .seg { display: grid; grid-template-columns: repeat(3, 1fr); }
   .seg button { padding-inline: 6px; min-height: 38px; }
-  .scrim { height: 46%; }
+  /* 手機直式：品牌區會壓到場景主體，底下的暗色拉高加深、字加一點陰影才讀得清楚 */
+  .scrim { height: 60%; background: linear-gradient(to top, rgb(12 18 22 / .94) 0%, rgb(12 18 22 / .78) 45%, rgb(12 18 22 / .3) 76%, transparent 100%); }
+  .name, .lead { text-shadow: 0 1px 10px rgb(12 18 22 / .7); }
 }
 
 /* ── 內文 ── */
