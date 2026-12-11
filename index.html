@@ -52,7 +52,7 @@ p { margin: 0; text-wrap: pretty; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ── 主視覺：滿版紙雕＋會走的時間＋天黑點燈 ── */
-.hero { position: relative; height: 260svh; color: #fff; }
+.hero { position: relative; height: 220svh; color: #fff; }
 .pin { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; background: #1B2733; isolation: isolate; }
 /* 設了減少動態：不釘住、不捲動換景，用按鈕切換 */
 @media (prefers-reduced-motion: reduce) { .hero { height: auto; } .pin { position: relative; } }
@@ -62,23 +62,13 @@ p { margin: 0; text-wrap: pretty; }
 @media (max-aspect-ratio: 5/4) {
   .stage { top: 0; translate: -50% 0; width: max(100vw, calc(100svh * 9 / 16)); aspect-ratio: 9 / 16; }
 }
-/* 分層紙雕：每一層照原圖位置擺回去，越近的層（--d 越大）跟著捲動移得越多。
-   入夜＝每層乘上夜色（.tn，用自己的形狀當遮罩）；點燈＝燈光圖一群一群加亮上去（.lt）。做法跟 App 一樣。 */
-.stage { transition: opacity .45s; scale: var(--zoom, 1); transform-origin: 50% 35%; }
+/* 白天、入夜、點燈三張整圖疊在一起，往下捲時只改透明度（最省資源） */
+.stage { transition: opacity .45s; }
 .hero[data-swap] .stage { opacity: 0; }
-.pc, .lt { position: absolute; translate: calc(var(--tx, 0) * 1cqw) calc((var(--lift, 0) * var(--d, 0) + var(--ty, 0)) * 1cqh); will-change: translate; }
-.pc { isolation: isolate; }
-.pc img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
-.pc .tn { position: absolute; inset: 0; background: var(--tone); mix-blend-mode: multiply; opacity: var(--dusk, 0); transition: opacity .3s linear; -webkit-mask: var(--m) center / 100% 100% no-repeat; mask: var(--m) center / 100% 100% no-repeat; }
-.pc.glow .tn { opacity: 0; }
-.lt { inset: 0; width: 100%; height: 100%; max-width: none; mix-blend-mode: screen; mix-blend-mode: plus-lighter; opacity: 0; transition: opacity .7s ease-out; pointer-events: none; }
-.lt.on { opacity: 1; }
-@media (prefers-reduced-motion: no-preference) {
-  .pc.sway { animation: sway var(--sp, 9s) ease-in-out infinite alternate; transform-origin: 50% var(--so, 100%); }
-  @keyframes sway { from { rotate: calc(var(--sa, .7deg) * -1); } to { rotate: var(--sa, .7deg); } }
-}
-@media (prefers-reduced-motion: reduce) { .pc .tn { transition-duration: 1.4s; } }
-.clock { position: absolute; left: var(--x); top: var(--y); translate: -50% calc(-50% + var(--lift, 0) * var(--d, 0) * 1cqh); text-align: center; font-family: var(--round); color: var(--cd); color: color-mix(in srgb, var(--cn) calc(var(--dusk, 0) * 100%), var(--cd)); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.stage img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.stage img + img { opacity: 0; will-change: opacity; }
+@media (prefers-reduced-motion: reduce) { .stage img + img { transition: opacity 1.4s ease-in-out; } .clock { transition: color 1.4s ease-in-out; } }
+.clock { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; text-align: center; font-family: var(--round); color: var(--c); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .clock b { display: block; font-weight: 600; font-size: calc(var(--s) * 1cqw); line-height: 1; letter-spacing: .01em; }
 .clock i { font-style: normal; margin-inline: -.06em; }
 .clock small { display: block; font-size: max(calc(var(--s) * .2cqw), 11px); margin-top: .7em; letter-spacing: .08em; opacity: .82; }
@@ -320,54 +310,27 @@ footer a { display: inline-block; padding: 6px 0; }
 </footer>
 
 <script type="module">
-// 主視覺：三個場景的分層紙雕。往下捲＝天黑、點燈，近景比遠景移得多。圖層位置、夜色、燈光分群都是從 App 的素材轉來的。
-const ART = {"duoliang-wide":{"layers":[[0.0,0.0,100.0,100.0],[0.0,23.02,84.15,76.98],[24.85,52.78,9.6,10.19],[12.2,51.46,20.01,16.93],[0.0,65.08,46.5,34.92]],"tone":[65,92,121],"lights":[1,1,3]},"duoliang-tall":{"layers":[[0.0,0.0,100.0,100.0],[0.0,41.0,100.0,59.0],[27.12,60.64,16.93,7.22],[3.97,59.82,36.11,12.28],[0.0,76.49,95.37,23.51]],"tone":[57,93,126],"lights":[1,1,3]},"pagoda-wide":{"layers":[[0.0,0.0,100.0,100.0],[27.16,8.73,45.68,71.16],[14.96,71.56,41.07,21.3],[0.0,68.25,100.0,31.75]],"tone":[28,56,86],"lights":[1,1,2,3]},"pagoda-tall":{"layers":[[0.0,0.0,100.0,100.0],[7.28,27.31,85.98,45.83],[0.0,65.4,78.97,14.51],[0.0,77.16,100.0,22.84],[0.0,77.16,100.0,22.84]],"tone":[28,55,84],"lights":[1,1,2,4]},"market-wide":{"layers":[[0.0,0.0,100.0,100.0],[0.0,0.0,100.0,100.0],[22.99,0.0,49.48,60.58],[15.48,0.0,36.31,29.23],[1.41,40.21,98.59,59.79]],"tone":[162,160,168],"lights":[1,2,3,4]},"market-tall":{"layers":[[0.0,0.0,100.0,100.0],[0.0,0.0,100.0,79.69],[7.14,12.05,81.88,48.66],[6.35,22.25,48.15,12.72],[0.0,49.48,100.0,46.65]],"tone":[134,127,135],"lights":[1,2,3,4]}};
-// depth：每層跟著捲動移多少（0 不動、1 最多）；sway：會輕輕晃的層 [層, 角度, 秒, 轉軸上下]；clockAfter：時間擺在第幾層後面；
-// 時間位置是佔舞台的百分比；ink：白天與晚上的字色。
+// 主視覺：三個場景 × 白天／入夜／點燈三張圖。往下捲＝天黑、點燈（只改透明度）。時間擺在圖上留白的位置（佔舞台的百分比）。
 const SCENES = {
-  pagoda:   { name: "龍虎塔",   depth: [0, .35, .6, 1, 1], sway: [[3, .7, 9, 100], [4, .7, 9, 100]], clockAfter: 0, clockDepth: .1,
-              wide: { x: 17, y: 30, s: 5.6 }, tall: { x: 50, y: 13.5, s: 17 }, ink: ["#2F4758", "#F3EBDD"] },
-  duoliang: { name: "多良車站", depth: [0, .35, .35, .35, 1], sway: [[4, .9, 7, 100]], clockAfter: 0, clockDepth: .1, train: 2,
-              wide: { x: 73, y: 17, s: 6.2 }, tall: { x: 50, y: 14, s: 17 }, ink: ["#2F4758", "#F3EBDD"] },
-  market:   { name: "夜市",     depth: [0, .3, .5, .65, 1], sway: [[2, .8, 8, 0]], clockAfter: 3, clockDepth: .65, sign: 3,
-              wide: { x: 36.2, y: 18, s: 6.4 }, tall: { x: 33, y: 28.2, s: 8.6 }, ink: ["#4A3A28", "#4A3A28"] },
+  pagoda:   { name: "龍虎塔",   wide: { x: 17, y: 30, s: 5.6 },   tall: { x: 50, y: 13.5, s: 17 }, ink: { wide: ["#2F4758", "#EFE7D8", "#F3EBDD"], tall: ["#2F4758", "#EFE7D8", "#F3EBDD"] } },
+  duoliang: { name: "多良車站", wide: { x: 73, y: 17, s: 6.2 },   tall: { x: 50, y: 14, s: 17 },   ink: { wide: ["#2F4758", "#EFE7D8", "#F3EBDD"], tall: ["#2F4758", "#EFE7D8", "#F3EBDD"] } },
+  market:   { name: "夜市",     wide: { x: 36.2, y: 18, s: 6.4 }, tall: { x: 33, y: 28.2, s: 8.6 }, ink: { wide: ["#3B3A36", "#2E2D2A", "#4A3A28"], tall: ["#3B3A36", "#EFE7D8", "#4A3A28"] } },
 };
 const hero = document.getElementById("hero"), stage = document.getElementById("stage"), clock = document.getElementById("clock"), say = document.getElementById("say");
 const tallMQ = matchMedia("(max-aspect-ratio: 5/4)"), calm = matchMedia("(prefers-reduced-motion: reduce)");
-const RAIL = { wide: [23, -18], tall: [45, -15] };   // 多良車站鐵軌的方向（佔舞台的百分比）
-let scene = "pagoda", prog = 0, lights = [], order = [], trainEl = null, signEl = null, band = "";
+let scene = "pagoda", prog = 0, offImg = null, nightImg = null, inks = [], band = "";
 const shape = () => tallMQ.matches ? "tall" : "wide";
 const clamp01 = (v) => Math.min(1, Math.max(0, v)), range = (v, a, b) => clamp01((v - a) / (b - a)), ease = (t) => t * t * (3 - 2 * t);
+const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
 
 function build() {
-  const sh = shape(), key = `${scene}-${sh}`, art = ART[key], sc = SCENES[scene];
-  for (const el of stage.querySelectorAll(".pc, .lt")) el.remove();
-  stage.style.setProperty("--tone", `rgb(${art.tone.join(" ")})`);
-  lights = []; trainEl = signEl = null;
-  art.layers.forEach(([x, y, w, h], i) => {
-    const src = `assets/layers/${key}-${i}.webp`, pc = document.createElement("div"), img = new Image(), tn = document.createElement("span");
-    pc.className = "pc"; pc.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%;--d:${sc.depth[i] ?? 1}`;
-    img.alt = ""; img.decoding = "async"; if (i === 0) img.fetchPriority = "high"; img.src = src;
-    tn.className = "tn"; if (i > 0) tn.style.setProperty("--m", `url("${src}")`);
-    pc.append(img, tn);
-    const sw = sc.sway.find((v) => v[0] === i);
-    if (sw) { pc.classList.add("sway"); pc.style.setProperty("--sa", sw[1] + "deg"); pc.style.setProperty("--sp", sw[2] + "s"); pc.style.setProperty("--so", sw[3] + "%"); }
-    if (sc.train === i) trainEl = pc;
-    if (sc.sign === i) signEl = pc;
-    stage.append(pc);
-    art.lights.forEach((owner, g) => {
-      if (owner !== i) return;
-      const lt = new Image(); lt.className = "lt"; lt.alt = ""; lt.decoding = "async"; lt.loading = "lazy";
-      lt.src = `assets/layers/${key}-light-${g}.webp`; lt.style.setProperty("--d", sc.depth[i] ?? 1);
-      stage.append(lt); lights[g] = lt;
-    });
-    if (sc.clockAfter === i) stage.append(clock);
-  });
-  // 點燈的順序：從前面的景往後（跟 App 一樣）
-  order = art.lights.map((_, g) => g).reverse();
-  const p = sc[sh];
-  clock.style.setProperty("--y", p.y + "%"); clock.style.setProperty("--d", sc.clockDepth);
-  clock.style.setProperty("--cd", sc.ink[0]); clock.style.setProperty("--cn", sc.ink[1]);
+  const sh = shape(), sc = SCENES[scene];
+  for (const el of stage.querySelectorAll("img")) el.remove();
+  const make = (t, first) => { const img = new Image(); img.alt = ""; img.decoding = "async"; if (first) img.fetchPriority = "high"; img.src = `assets/scene/${scene}-${t}-${sh}.webp`; stage.insertBefore(img, clock); return img; };
+  make("day", true); offImg = make("off"); nightImg = make("night");
+  inks = sc.ink[sh].map(rgb);
+  clock.style.setProperty("--y", sc[sh].y + "%");
   place(); band = ""; paint();
   for (const b of hero.querySelectorAll("[data-scene]")) b.setAttribute("aria-pressed", b.dataset.scene === scene);
 }
@@ -382,20 +345,12 @@ function place() {
   clock.style.setProperty("--x", x + "px"); clock.style.setProperty("--s", s);
 }
 
-// 照進度 prog（0 白天 → 約 0.5 入夜 → 1 燈全亮）畫一次
+// 照進度 prog（0 白天 → 0.5 入夜 → 1 點燈）畫一次
 function paint() {
-  const still = calm.matches, dusk = ease(range(prog, .06, .5)), sc = SCENES[scene];
-  stage.style.setProperty("--dusk", dusk.toFixed(3));
-  stage.style.setProperty("--lift", still ? 0 : ((1 - ease(prog)) * 7).toFixed(3));
-  stage.style.setProperty("--zoom", still ? 1 : (1.05 - ease(prog) * .05).toFixed(4));
-  order.forEach((g, k) => lights[g]?.classList.toggle("on", prog > .58 + k * (.34 / order.length)));
-  if (signEl) signEl.classList.toggle("glow", !!lights[SCENES[scene] && ART[`${scene}-${shape()}`].lights.indexOf(sc.sign)]?.classList.contains("on"));
-  if (trainEl) {   // 火車跟著捲動沿鐵軌進站
-    const q = still ? 1 : range(prog, .02, .34), along = .6 * (1 - q) * (1 - q), r = RAIL[shape()];
-    trainEl.style.setProperty("--tx", (r[0] * along).toFixed(2)); trainEl.style.setProperty("--ty", (r[1] * along).toFixed(2));
-    trainEl.style.opacity = Math.min(1, q * 4).toFixed(2);
-  }
-  const now = prog < .3 ? "day" : prog < .6 ? "off" : "night";
+  const dusk = ease(range(prog, .05, .46)), lit = ease(range(prog, .56, .95));
+  offImg.style.opacity = dusk.toFixed(3); nightImg.style.opacity = lit.toFixed(3);
+  clock.style.setProperty("--c", `rgb(${mix(mix(inks[0], inks[1], dusk), inks[2], lit).join(" ")})`);
+  const now = prog < .26 ? "day" : prog < .76 ? "off" : "night";
   if (now !== band) {
     band = now;
     for (const b of hero.querySelectorAll("[data-time]")) b.setAttribute("aria-pressed", b.dataset.time === now);
@@ -412,10 +367,10 @@ function onScroll() {
 }
 addEventListener("scroll", onScroll, { passive: true });
 addEventListener("resize", () => { place(); onScroll(); });
-calm.addEventListener("change", () => { prog = 0; onScroll(); paint(); });
+calm.addEventListener("change", () => { prog = 0; paint(); onScroll(); });
 tallMQ.addEventListener("change", build);
 
-const TIME_AT = { day: 0, off: .52, night: 1 }, TIME_NAME = { day: "白天", off: "入夜", night: "點燈" };
+const TIME_AT = { day: 0, off: .5, night: 1 }, TIME_NAME = { day: "白天", off: "入夜", night: "點燈" };
 hero.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.time) {
@@ -426,7 +381,7 @@ hero.addEventListener("click", (e) => {
   if (b.dataset.scene && b.dataset.scene !== scene) {
     // 換場景：整個舞台先淡出，換好再淡回來
     hero.dataset.swap = ""; scene = b.dataset.scene;
-    setTimeout(() => { build(); say.textContent = SCENES[scene].name; setTimeout(() => delete hero.dataset.swap, 250); }, 460);
+    setTimeout(() => { build(); say.textContent = SCENES[scene].name; setTimeout(() => delete hero.dataset.swap, 350); }, 460);
   }
 });
 build(); onScroll();
