@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>
 :root {
-  --bg-l: #EDEAE3; --bg-d: #151A18;
-  --card-l: #F7F5F0; --card-d: #1E2623;
+  --bg-l: #EDEAE3; --bg-d: #131816;
+  --card-l: #F7F5F0; --card-d: #1C2421;
   --ink-l: #23302C; --ink-d: #ECE7DD;
   --sub-l: #5C6964; --sub-d: #9AA39D;
   --line-l: rgb(35 48 44 / .12); --line-d: rgb(236 231 221 / .10);
@@ -38,129 +38,235 @@
     --line: light-dark(var(--line-l), var(--line-d)); --teal: light-dark(var(--teal-l), var(--teal-d)); --warm: light-dark(var(--warm-l), var(--warm-d));
   }
   color-scheme: light dark;
+  --round: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.75 -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; overflow-wrap: anywhere; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.8 -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; overflow-wrap: anywhere; word-break: keep-all; line-break: strict; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: var(--teal); text-underline-offset: 3px; }
-:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
-.wrap { max-width: 1040px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-left)) 0 max(20px, env(safe-area-inset-right)); }
-h1, h2, h3 { font-family: ui-rounded, "SF Pro Rounded", -apple-system, "PingFang TC", sans-serif; line-height: 1.25; margin: 0; text-wrap: balance; word-break: keep-all; }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 8px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-inline: max(22px, env(safe-area-inset-left)) max(22px, env(safe-area-inset-right)); }
+h1, h2, h3 { font-family: var(--round); line-height: 1.25; margin: 0; text-wrap: balance; word-break: keep-all; }
 p { margin: 0; text-wrap: pretty; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-header.hero { padding: 56px 0 24px; text-align: center; }
-.icon { width: 84px; height: 84px; border-radius: 19px; margin: 0 auto 18px; box-shadow: 0 6px 20px rgb(0 0 0 / .16); }
-h1 { font-size: clamp(2.4rem, 7vw, 3.6rem); letter-spacing: .04em; }
-.lead { font-size: clamp(1.1rem, 3vw, 1.35rem); color: var(--sub); margin-top: 10px; }
-.soon { display: inline-block; margin-top: 22px; padding: 10px 22px; border-radius: 999px; background: var(--teal); color: var(--bg); font-weight: 700; }
-.devices { color: var(--sub); font-size: .92rem; margin-top: 12px; }
-.trio { display: flex; justify-content: center; align-items: flex-end; gap: clamp(10px, 3vw, 28px); margin: 40px auto 0; max-width: 760px; }
-.trio img { width: 30%; border-radius: clamp(14px, 3vw, 28px); border: 1px solid var(--line); box-shadow: 0 14px 40px rgb(0 0 0 / .18); }
-.trio img:nth-child(2) { width: 34%; }
+/* ── 主視覺：滿版紙雕＋會走的時間＋天黑點燈 ── */
+.hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: #1B2733; color: #fff; isolation: isolate; }
+.stage { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: max(100vw, calc(100svh * 16 / 9)); aspect-ratio: 16 / 9; container-type: size; }
+@media (max-aspect-ratio: 5/4) {
+  .stage { top: 0; translate: -50% 0; width: max(100vw, calc(100svh * 9 / 16)); aspect-ratio: 9 / 16; }
+}
+.stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.8s ease-in-out; }
+.stage img.on { opacity: 1; }
+.clock { position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; text-align: center; font-family: var(--round); color: var(--c); transition: color 1.6s ease-in-out, opacity .5s; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.clock b { display: block; font-weight: 600; font-size: calc(var(--s) * 1cqw); line-height: 1; letter-spacing: .01em; }
+.clock i { font-style: normal; margin-inline: -.06em; }
+.clock small { display: block; font-size: max(calc(var(--s) * .2cqw), 11px); margin-top: .7em; letter-spacing: .08em; opacity: .82; }
+.hero[data-swap] .clock { opacity: 0; }
+.scrim { position: absolute; inset: auto 0 0 0; height: 58%; background: linear-gradient(to top, rgb(12 18 22 / .82) 0%, rgb(12 18 22 / .5) 38%, transparent 100%); pointer-events: none; }
+.brand { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 0 calc(34px + env(safe-area-inset-bottom)); }
+.brand .wrap { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 22px 28px; }
+.name { display: flex; align-items: center; gap: 16px; }
+.name img { width: 68px; height: 68px; border-radius: 16px; box-shadow: 0 6px 22px rgb(0 0 0 / .35); }
+h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); letter-spacing: .06em; color: #F6F1E7; }
+.lead { color: rgb(246 241 231 / .82); font-size: clamp(1rem, 2.6vw, 1.2rem); }
+.soon { display: inline-block; margin-top: 16px; padding: 9px 20px; border-radius: 999px; background: rgb(12 18 22 / .5); border: 1px solid rgb(246 241 231 / .3); color: #F6F1E7; font-weight: 600; font-size: .95rem; }
+.dials { display: grid; gap: 10px; justify-items: end; }
+.seg { display: flex; padding: 4px; border-radius: 999px; background: rgb(12 18 22 / .62); border: 1px solid rgb(246 241 231 / .2); }
+.seg button { appearance: none; border: 0; background: none; color: rgb(246 241 231 / .78); font: 600 .92rem/1 var(--round); padding: 11px 16px; min-height: 40px; border-radius: 999px; cursor: pointer; touch-action: manipulation; transition: background .35s, color .35s; }
+.seg button[aria-pressed="true"] { background: #F6F1E7; color: #1B2733; }
+.seg button:focus-visible { outline-color: #F6F1E7; }
 
-section { padding: 64px 0 0; }
-h2 { font-size: clamp(1.6rem, 4.5vw, 2.2rem); }
-.sec-lead { color: var(--sub); margin-top: 8px; max-width: 34em; }
+@media (max-width: 640px) {
+  .brand { padding-bottom: calc(22px + env(safe-area-inset-bottom)); }
+  .brand .wrap { gap: 14px; }
+  .brand .wrap > div:first-child { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; width: 100%; }
+  .name { gap: 12px; }
+  .name img { width: 50px; height: 50px; border-radius: 12px; }
+  h1 { font-size: 1.9rem; }
+  .lead { font-size: .92rem; }
+  .soon { margin-top: 0; padding: 7px 14px; font-size: .82rem; }
+  .dials { width: 100%; justify-items: stretch; gap: 8px; }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .seg button { padding-inline: 6px; min-height: 38px; }
+  .scrim { height: 46%; }
+}
 
-.gallery { list-style: none; margin: 28px 0 0; padding: 4px max(20px, calc((100vw - 1000px) / 2)) 18px; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain; scroll-padding-inline: 20px; }
-.gallery li { flex: 0 0 min(46vw, 210px); scroll-snap-align: start; }
-.gallery figure { margin: 0; }
-.gallery img { border-radius: 18px; border: 1px solid var(--line); background: var(--card); }
-.gallery figcaption { margin-top: 8px; font-size: .92rem; color: var(--sub); text-align: center; white-space: nowrap; }
+/* ── 內文 ── */
+section { padding: clamp(72px, 12vw, 128px) 0 0; }
+.kicker { font: 600 .85rem/1 var(--round); letter-spacing: .22em; color: var(--warm); margin-bottom: 14px; }
+h2 { font-size: clamp(1.9rem, 5.4vw, 2.9rem); letter-spacing: .02em; }
+.sec-lead { color: var(--sub); margin-top: 14px; max-width: 30em; font-size: 1.06rem; }
 
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 28px; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 24px; }
-.card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+/* 鐘面：兩排慢慢橫向流動 */
+.belt { margin-top: 44px; display: grid; gap: 22px; overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent); }
+.belt ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 22px; width: max-content; }
+.belt li { flex: none; width: clamp(140px, 22vw, 196px); }
+.belt img { border-radius: 24px; border: 1px solid var(--line); background: var(--card); box-shadow: 0 12px 30px rgb(0 0 0 / .14); }
+.belt span { display: block; margin-top: 10px; font-size: .88rem; color: var(--sub); text-align: center; white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) {
+  .belt ul { animation: drift 120s linear infinite; }
+  .belt ul.back { animation-direction: reverse; animation-duration: 140s; }
+  .belt:hover ul, .belt:focus-within ul { animation-play-state: paused; }
+  @keyframes drift { to { transform: translateX(calc(-50% - 11px)); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .belt { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .belt li[aria-hidden] { display: none; }
+}
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin-top: 40px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 28px 26px; }
+.card .n { font: 600 .85rem/1 var(--round); color: var(--teal); letter-spacing: .12em; }
+.card h3 { font-size: 1.22rem; margin: 14px 0 8px; }
 .card p, .card li { color: var(--sub); }
 .card ul { margin: 0; padding-left: 1.2em; }
 
-.split { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; margin-top: 28px; }
-@media (min-width: 760px) { .split { grid-template-columns: 1.1fr .9fr; } }
-.split .shots { display: flex; gap: 14px; justify-content: center; align-items: center; }
-.split .shots img { border: 1px solid var(--line); box-shadow: 0 10px 30px rgb(0 0 0 / .16); }
-.split .shots .phone { width: min(44%, 220px); border-radius: 22px; }
-.split .shots .watch { width: min(30%, 150px); border-radius: 26px; }
-.steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
-.steps li { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; }
-.steps b { display: block; }
+.split { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center; margin-top: 40px; }
+@media (min-width: 820px) { .split { grid-template-columns: 1fr 1fr; } }
+.shots { position: relative; display: flex; gap: 18px; justify-content: center; align-items: flex-end; }
+.shots img { border: 1px solid var(--line); box-shadow: 0 18px 44px rgb(0 0 0 / .2); }
+.shots .phone { width: min(52%, 250px); border-radius: 30px; }
+.shots .watch { width: min(30%, 150px); border-radius: 30px; margin-bottom: 8%; }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 2.4em 1fr; padding: 16px 0; border-top: 1px solid var(--line); }
+.steps li:last-child { border-bottom: 1px solid var(--line); }
+.steps li::before { content: counter(s, decimal-leading-zero); font: 600 .9rem/1.9 var(--round); color: var(--teal); }
+.steps b { display: block; font-family: var(--round); font-size: 1.08rem; }
 .steps span { color: var(--sub); }
 
-.price { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 28px; }
-.price .card.paid { border-color: color-mix(in srgb, var(--warm) 45%, transparent); }
-.tag { display: inline-block; font-size: .85rem; font-weight: 700; color: var(--warm); margin-bottom: 4px; }
+.price { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; margin-top: 40px; }
+.price .paid { border-color: color-mix(in srgb, var(--warm) 50%, transparent); background: linear-gradient(160deg, color-mix(in srgb, var(--warm) 9%, var(--card)), var(--card) 60%); }
+.tag { font: 700 .85rem/1 var(--round); letter-spacing: .12em; color: var(--teal); }
+.paid .tag { color: var(--warm); }
 
-footer { margin-top: 80px; padding: 28px 0 calc(36px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); color: var(--sub); font-size: .92rem; }
-footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 10px; }
+footer { margin-top: clamp(80px, 12vw, 130px); padding: 30px 0 calc(40px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); color: var(--sub); font-size: .92rem; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 10px; }
 footer a { display: inline-block; padding: 6px 0; }
 
-@media (prefers-reduced-motion: no-preference) { .gallery { scroll-behavior: smooth; } }
+/* 捲到才慢慢浮上來（瀏覽器不支援就直接顯示） */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rise { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    @keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+  }
+}
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="wrap">
-    <img class="icon" src="assets/icon.webp" alt="" width="256" height="256">
-    <h1>鐘意</h1>
-    <p class="lead">立在桌上，就是一座好看的時鐘</p>
-    <span class="soon">即將在 App Store 上架</span>
-    <p class="devices">iPhone・iPad・Apple Watch</p>
-    <div class="trio">
-      <img src="assets/alishan.webp" alt="阿里山霧林鐘面：紙雕的樹林與雲海" width="540" height="1174">
-      <img src="assets/pagoda.webp" alt="龍虎塔鐘面：夜晚點燈的雙塔與倒影" width="540" height="1174" fetchpriority="high">
-      <img src="assets/lantern.webp" alt="山城天燈鐘面：傍晚的山城與天燈" width="540" height="1174">
+<header class="hero" id="hero">
+  <div class="stage" id="stage">
+    <div class="clock" id="clock" aria-hidden="true"><b><span id="hh">--</span><i>:</i><span id="mm">--</span></b><small id="date"></small></div>
+  </div>
+  <div class="scrim"></div>
+  <div class="brand">
+    <div class="wrap">
+      <div>
+        <div class="name">
+          <img src="assets/icon.webp" alt="" width="256" height="256">
+          <div><h1>鐘意</h1><p class="lead">立在桌上，就是一座好看的時鐘</p></div>
+        </div>
+        <span class="soon">即將在 App Store 上架</span>
+      </div>
+      <div class="dials">
+        <div class="seg" role="group" aria-label="換一個場景">
+          <button type="button" data-scene="pagoda" aria-pressed="true">龍虎塔</button>
+          <button type="button" data-scene="duoliang" aria-pressed="false">多良車站</button>
+          <button type="button" data-scene="market" aria-pressed="false">夜市</button>
+        </div>
+        <div class="seg" role="group" aria-label="換一個時間">
+          <button type="button" data-time="day" aria-pressed="true">白天</button>
+          <button type="button" data-time="off" aria-pressed="false">入夜</button>
+          <button type="button" data-time="night" aria-pressed="false">點燈</button>
+        </div>
+      </div>
     </div>
   </div>
+  <p class="vh" role="status" aria-live="polite" id="say"></p>
 </header>
 
 <main>
 <section aria-labelledby="faces">
-  <div class="wrap">
-    <h2 id="faces">54 款鐘面</h2>
-    <p class="sec-lead">紙雕風景天黑會自己點燈，有的還會跟著當地天氣下雨、起霧。很多鐘面點一下會有反應。</p>
+  <div class="wrap rise">
+    <p class="kicker">54 款鐘面</p>
+    <h2 id="faces">天黑了，燈會自己亮</h2>
+    <p class="sec-lead">紙雕風景跟著時間換上夜色，有的還會跟著當地天氣下雨、起霧。很多鐘面點一下會有反應。</p>
   </div>
-  <ul class="gallery" tabindex="0" role="list" aria-label="鐘面一覽，可左右捲動">
-      <li><figure><img src="assets/harbor.webp" alt="港灣燈塔鐘面" width="540" height="1174" loading="lazy"><figcaption>港灣燈塔</figcaption></figure></li>
-      <li><figure><img src="assets/taipei.webp" alt="台北 101鐘面" width="540" height="1174" loading="lazy"><figcaption>台北 101</figcaption></figure></li>
-      <li><figure><img src="assets/duoliang.webp" alt="多良車站鐘面" width="540" height="1174" loading="lazy"><figcaption>多良車站</figcaption></figure></li>
-      <li><figure><img src="assets/nightmarket.webp" alt="夜市街景鐘面" width="540" height="1174" loading="lazy"><figcaption>夜市街景</figcaption></figure></li>
-      <li><figure><img src="assets/onsen.webp" alt="溫泉湯屋鐘面" width="540" height="1174" loading="lazy"><figcaption>溫泉湯屋</figcaption></figure></li>
-      <li><figure><img src="assets/shibuya.webp" alt="澀谷鐘面" width="540" height="1174" loading="lazy"><figcaption>澀谷</figcaption></figure></li>
-      <li><figure><img src="assets/splitflap.webp" alt="車站翻牌鐘面" width="540" height="1174" loading="lazy"><figcaption>車站翻牌</figcaption></figure></li>
-      <li><figure><img src="assets/metro-tw.webp" alt="捷運站鐘面" width="540" height="1174" loading="lazy"><figcaption>捷運站</figcaption></figure></li>
-      <li><figure><img src="assets/walk.webp" alt="小綠人鐘面" width="540" height="1174" loading="lazy"><figcaption>小綠人</figcaption></figure></li>
-      <li><figure><img src="assets/nixie.webp" alt="輝光管鐘面" width="540" height="1174" loading="lazy"><figcaption>輝光管</figcaption></figure></li>
-      <li><figure><img src="assets/vinyl.webp" alt="黑膠唱盤鐘面" width="540" height="1174" loading="lazy"><figcaption>黑膠唱盤</figcaption></figure></li>
-      <li><figure><img src="assets/bubble-tea.webp" alt="珍珠奶茶鐘面" width="540" height="1174" loading="lazy"><figcaption>珍珠奶茶</figcaption></figure></li>
-      <li><figure><img src="assets/flip.webp" alt="翻頁鐘鐘面" width="540" height="1174" loading="lazy"><figcaption>翻頁鐘</figcaption></figure></li>
-      <li><figure><img src="assets/fan-dial.webp" alt="扇形盤鐘面" width="540" height="1174" loading="lazy"><figcaption>扇形盤</figcaption></figure></li>
-  </ul>
+  <div class="belt" tabindex="0" role="group" aria-label="鐘面一覽">
+    <ul>
+        <li><img src="assets/alishan.webp" alt="阿里山霧林鐘面" width="540" height="1174" loading="lazy"><span>阿里山霧林</span></li>
+        <li><img src="assets/pagoda.webp" alt="龍虎塔鐘面" width="540" height="1174" loading="lazy"><span>龍虎塔</span></li>
+        <li><img src="assets/lantern.webp" alt="山城天燈鐘面" width="540" height="1174" loading="lazy"><span>山城天燈</span></li>
+        <li><img src="assets/harbor.webp" alt="港灣燈塔鐘面" width="540" height="1174" loading="lazy"><span>港灣燈塔</span></li>
+        <li><img src="assets/taipei.webp" alt="台北 101鐘面" width="540" height="1174" loading="lazy"><span>台北 101</span></li>
+        <li><img src="assets/duoliang.webp" alt="多良車站鐘面" width="540" height="1174" loading="lazy"><span>多良車站</span></li>
+        <li><img src="assets/nightmarket.webp" alt="夜市街景鐘面" width="540" height="1174" loading="lazy"><span>夜市街景</span></li>
+        <li><img src="assets/onsen.webp" alt="溫泉湯屋鐘面" width="540" height="1174" loading="lazy"><span>溫泉湯屋</span></li>
+        <li><img src="assets/shibuya.webp" alt="澀谷鐘面" width="540" height="1174" loading="lazy"><span>澀谷</span></li>
+        <li aria-hidden="true"><img src="assets/alishan.webp" alt="" width="540" height="1174" loading="lazy"><span>阿里山霧林</span></li>
+        <li aria-hidden="true"><img src="assets/pagoda.webp" alt="" width="540" height="1174" loading="lazy"><span>龍虎塔</span></li>
+        <li aria-hidden="true"><img src="assets/lantern.webp" alt="" width="540" height="1174" loading="lazy"><span>山城天燈</span></li>
+        <li aria-hidden="true"><img src="assets/harbor.webp" alt="" width="540" height="1174" loading="lazy"><span>港灣燈塔</span></li>
+        <li aria-hidden="true"><img src="assets/taipei.webp" alt="" width="540" height="1174" loading="lazy"><span>台北 101</span></li>
+        <li aria-hidden="true"><img src="assets/duoliang.webp" alt="" width="540" height="1174" loading="lazy"><span>多良車站</span></li>
+        <li aria-hidden="true"><img src="assets/nightmarket.webp" alt="" width="540" height="1174" loading="lazy"><span>夜市街景</span></li>
+        <li aria-hidden="true"><img src="assets/onsen.webp" alt="" width="540" height="1174" loading="lazy"><span>溫泉湯屋</span></li>
+        <li aria-hidden="true"><img src="assets/shibuya.webp" alt="" width="540" height="1174" loading="lazy"><span>澀谷</span></li>
+    </ul>
+    <ul class="back">
+        <li><img src="assets/splitflap.webp" alt="車站翻牌鐘面" width="540" height="1174" loading="lazy"><span>車站翻牌</span></li>
+        <li><img src="assets/metro-tw.webp" alt="捷運站鐘面" width="540" height="1174" loading="lazy"><span>捷運站</span></li>
+        <li><img src="assets/walk.webp" alt="小綠人鐘面" width="540" height="1174" loading="lazy"><span>小綠人</span></li>
+        <li><img src="assets/nixie.webp" alt="輝光管鐘面" width="540" height="1174" loading="lazy"><span>輝光管</span></li>
+        <li><img src="assets/vinyl.webp" alt="黑膠唱盤鐘面" width="540" height="1174" loading="lazy"><span>黑膠唱盤</span></li>
+        <li><img src="assets/bubble-tea.webp" alt="珍珠奶茶鐘面" width="540" height="1174" loading="lazy"><span>珍珠奶茶</span></li>
+        <li><img src="assets/flip.webp" alt="翻頁鐘鐘面" width="540" height="1174" loading="lazy"><span>翻頁鐘</span></li>
+        <li><img src="assets/fan-dial.webp" alt="扇形盤鐘面" width="540" height="1174" loading="lazy"><span>扇形盤</span></li>
+        <li><img src="assets/alishan.webp" alt="阿里山霧林鐘面" width="540" height="1174" loading="lazy"><span>阿里山霧林</span></li>
+        <li aria-hidden="true"><img src="assets/splitflap.webp" alt="" width="540" height="1174" loading="lazy"><span>車站翻牌</span></li>
+        <li aria-hidden="true"><img src="assets/metro-tw.webp" alt="" width="540" height="1174" loading="lazy"><span>捷運站</span></li>
+        <li aria-hidden="true"><img src="assets/walk.webp" alt="" width="540" height="1174" loading="lazy"><span>小綠人</span></li>
+        <li aria-hidden="true"><img src="assets/nixie.webp" alt="" width="540" height="1174" loading="lazy"><span>輝光管</span></li>
+        <li aria-hidden="true"><img src="assets/vinyl.webp" alt="" width="540" height="1174" loading="lazy"><span>黑膠唱盤</span></li>
+        <li aria-hidden="true"><img src="assets/bubble-tea.webp" alt="" width="540" height="1174" loading="lazy"><span>珍珠奶茶</span></li>
+        <li aria-hidden="true"><img src="assets/flip.webp" alt="" width="540" height="1174" loading="lazy"><span>翻頁鐘</span></li>
+        <li aria-hidden="true"><img src="assets/fan-dial.webp" alt="" width="540" height="1174" loading="lazy"><span>扇形盤</span></li>
+        <li aria-hidden="true"><img src="assets/alishan.webp" alt="" width="540" height="1174" loading="lazy"><span>阿里山霧林</span></li>
+    </ul>
+  </div>
 </section>
 
 <section aria-labelledby="handy">
   <div class="wrap">
-    <h2 id="handy">放在桌上、床頭都好用</h2>
+    <div class="rise">
+      <p class="kicker">日常</p>
+      <h2 id="handy">放桌上、放床頭都好用</h2>
+    </div>
     <div class="cards">
-      <div class="card"><h3>想看什麼自己開</h3><p>秒數、日期、電量、24 小時制，都可以開關。</p></div>
-      <div class="card"><h3>倒數日與上班進度</h3><p>離重要的日子還有幾天、今天過了多少，放在角落就看得到。</p></div>
-      <div class="card"><h3>夜裡不刺眼</h3><p>晚上十點到早上六點自動變暗，螢幕也可以一直亮著。</p></div>
+      <div class="card rise"><span class="n">01</span><h3>想看什麼自己開</h3><p>秒數、日期、電量、24 小時制，都可以開關。</p></div>
+      <div class="card rise"><span class="n">02</span><h3>倒數日與上班進度</h3><p>離重要的日子還有幾天、今天過了多少，放在角落就看得到。</p></div>
+      <div class="card rise"><span class="n">03</span><h3>夜裡不刺眼</h3><p>晚上十點到早上六點自動變暗，螢幕也可以一直亮著。</p></div>
     </div>
   </div>
 </section>
 
 <section aria-labelledby="timer">
   <div class="wrap">
-    <h2 id="timer">發表計時</h2>
-    <p class="sec-lead">給簡報、比賽、課堂報告用。</p>
+    <div class="rise">
+      <p class="kicker">發表計時</p>
+      <h2 id="timer">上台的時間，交給它看著</h2>
+      <p class="sec-lead">給簡報、比賽、課堂報告用。</p>
+    </div>
     <div class="split">
-      <ol class="steps">
-        <li><b>一段一段排好時間</b><span>報告、問答、換場，各自幾分鐘。</span></li>
-        <li><b>快到了會提醒</b><span>畫面變色、震動、聲音，時間到一眼就知道。</span></li>
-        <li><b>用手錶遙控</b><span>站在台上也能暫停、加一分鐘、跳下一段。</span></li>
-        <li><b>另一台當大螢幕</b><span>把另一台 iPhone、iPad 放在講者面前顯示時間。</span></li>
-        <li><b>番茄鐘</b><span>專注 25 分、休息 5 分，也可以自己調。</span></li>
+      <ol class="steps rise">
+        <li><div><b>一段一段排好時間</b><span>報告、問答、換場，各自幾分鐘。</span></div></li>
+        <li><div><b>快到了會提醒</b><span>畫面變色、震動、聲音，時間到一眼就知道。</span></div></li>
+        <li><div><b>用手錶遙控</b><span>站在台上也能暫停、加一分鐘、跳下一段。</span></div></li>
+        <li><div><b>另一台當大螢幕</b><span>把另一台 iPhone、iPad 放在講者面前顯示時間。</span></div></li>
+        <li><div><b>番茄鐘</b><span>專注 25 分、休息 5 分，也可以自己調。</span></div></li>
       </ol>
-      <div class="shots">
+      <div class="shots rise">
         <img class="phone" src="assets/timer.webp" alt="計時畫面：剩下 1 分 48 秒，快到了" width="540" height="1174" loading="lazy">
         <img class="watch" src="assets/watch.webp" alt="Apple Watch 上的港灣燈塔鐘面" width="416" height="496" loading="lazy">
       </div>
@@ -170,10 +276,13 @@ footer a { display: inline-block; padding: 6px 0; }
 
 <section aria-labelledby="price">
   <div class="wrap">
-    <h2 id="price">價格</h2>
+    <div class="rise">
+      <p class="kicker">價格</p>
+      <h2 id="price">免費下載，喜歡再買斷</h2>
+    </div>
     <div class="price">
-      <div class="card"><span class="tag" style="color:var(--teal)">免費</span><h3>下載就能用</h3><ul><li>15 款鐘面</li><li>秒數、天氣、倒數日等全部設定</li><li>單段計時與番茄鐘</li></ul></div>
-      <div class="card paid"><span class="tag">解鎖全部</span><h3>只付一次，不是訂閱</h3><ul><li>全部 54 款鐘面，以後新增的也算</li><li>多段、分組的發表計時</li><li>手錶遙控、多台當螢幕</li><li>可家人共享；鎖著的鐘面都能先試看</li></ul></div>
+      <div class="card rise"><span class="tag">免費</span><h3>下載就能用</h3><ul><li>15 款鐘面</li><li>秒數、天氣、倒數日等全部設定</li><li>單段計時與番茄鐘</li></ul></div>
+      <div class="card paid rise"><span class="tag">解鎖全部</span><h3>只付一次，不是訂閱</h3><ul><li>全部 54 款鐘面，以後新增的也算</li><li>多段、分組的發表計時</li><li>手錶遙控、多台當螢幕</li><li>可家人共享；鎖著的鐘面都能先試看</li></ul></div>
     </div>
   </div>
 </section>
@@ -189,5 +298,78 @@ footer a { display: inline-block; padding: 6px 0; }
     <p>© 2026 鐘意</p>
   </div>
 </footer>
+
+<script type="module">
+// 主視覺：三個場景 × 白天／傍晚／點燈。時間擺在圖上留白的位置（佔舞台的百分比），顏色跟著天色換。
+const SCENES = {
+  pagoda:   { name: "龍虎塔",   wide: { x: 17, y: 30, s: 5.6 },   tall: { x: 50, y: 13.5, s: 17 }, ink: { wide: ["#2F4758", "#EFE7D8", "#F3EBDD"], tall: ["#2F4758", "#EFE7D8", "#F3EBDD"] } },
+  duoliang: { name: "多良車站", wide: { x: 73, y: 17, s: 6.2 },   tall: { x: 50, y: 14, s: 17 },   ink: { wide: ["#2F4758", "#EFE7D8", "#F3EBDD"], tall: ["#2F4758", "#EFE7D8", "#F3EBDD"] } },
+  market:   { name: "夜市",     wide: { x: 36.2, y: 18, s: 6.4 }, tall: { x: 33, y: 28.2, s: 8.6 }, ink: { wide: ["#3B3A36", "#2E2D2A", "#4A3A28"], tall: ["#3B3A36", "#EFE7D8", "#4A3A28"] } },
+};
+const TIMES = ["day", "off", "night"], TIME_NAME = { day: "白天", off: "入夜", night: "點燈" };
+const hero = document.getElementById("hero"), stage = document.getElementById("stage"), clock = document.getElementById("clock"), say = document.getElementById("say");
+const tallMQ = matchMedia("(max-aspect-ratio: 5/4)");
+let scene = "pagoda", time = "day", current = null, top = 1;
+
+function show(announce) {
+  const shape = tallMQ.matches ? "tall" : "wide", key = `${scene}-${time}-${shape}`;
+  let img = stage.querySelector(`img[data-key="${key}"]`);
+  if (!img) {
+    img = new Image();
+    img.dataset.key = key; img.alt = ""; img.decoding = "async";
+    if (!current) img.fetchPriority = "high";
+    img.src = `assets/scene/${key}.webp`;
+    stage.insertBefore(img, clock);
+  }
+  const prev = current; current = img;
+  img.style.zIndex = ++top; clock.style.zIndex = top + 1;
+  const reveal = () => { if (current !== img) return; img.classList.add("on"); if (prev && prev !== img) setTimeout(() => { if (current !== prev) prev.remove(); }, 1900); };
+  (img.complete ? Promise.resolve() : img.decode().catch(() => {})).then(() => requestAnimationFrame(reveal));
+  const p = SCENES[scene][shape];
+  clock.style.setProperty("--y", p.y + "%");
+  clock.style.setProperty("--c", SCENES[scene].ink[shape][TIMES.indexOf(time)]);
+  place();
+  for (const b of hero.querySelectorAll("[data-scene]")) b.setAttribute("aria-pressed", b.dataset.scene === scene);
+  for (const b of hero.querySelectorAll("[data-time]")) b.setAttribute("aria-pressed", b.dataset.time === time);
+  if (announce) say.textContent = `${SCENES[scene].name}，${TIME_NAME[time]}`;
+}
+
+// 寬螢幕不夠寬時，舞台左右會被裁掉：把時間夾回看得到的範圍，並縮小一點，不要壓到主體
+function place() {
+  const shape = tallMQ.matches ? "tall" : "wide", p = SCENES[scene][shape];
+  const sw = stage.offsetWidth, vw = hero.clientWidth, cut = Math.max(0, (sw - vw) / 2);
+  const tight = cut / sw > 0.04, s = p.s * (tight ? 0.82 : 1);
+  const half = s * 1.55 / 100 * sw, pad = 24;
+  const x = Math.min(Math.max(p.x / 100 * sw, cut + pad + half), sw - cut - pad - half);
+  clock.style.setProperty("--x", x + "px"); clock.style.setProperty("--s", s);
+}
+addEventListener("resize", place);
+
+hero.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.time && b.dataset.time !== time) { time = b.dataset.time; show(true); }
+  if (b.dataset.scene && b.dataset.scene !== scene) {
+    // 換場景：時間先淡出，換好位置再淡回來，不要看到它飛過去
+    hero.dataset.swap = ""; scene = b.dataset.scene;
+    setTimeout(() => { show(true); setTimeout(() => delete hero.dataset.swap, 1300); }, 350);
+  }
+});
+tallMQ.addEventListener("change", () => show(false));
+
+// 會走的時間
+const hh = document.getElementById("hh"), mm = document.getElementById("mm"), date = document.getElementById("date");
+function tick() {
+  const d = new Date();
+  hh.textContent = String(d.getHours()).padStart(2, "0"); mm.textContent = String(d.getMinutes()).padStart(2, "0");
+  date.textContent = `${d.getMonth() + 1}月${d.getDate()}日 週${"日一二三四五六"[d.getDay()]}`;
+  setTimeout(tick, 1000 - d.getMilliseconds() + 20);
+}
+tick();
+
+// 照訪客現在幾點開場；晚上先看到沒開燈的傍晚，再把燈點起來
+const h = new Date().getHours();
+if (h >= 6 && h < 17) { time = "day"; show(false); }
+else { time = "off"; show(false); if (h >= 18 || h < 6) setTimeout(() => { if (time === "off") { time = "night"; show(false); } }, 1600); }
+</script>
 </body>
 </html>
