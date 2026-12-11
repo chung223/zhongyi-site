@@ -116,8 +116,8 @@ h2 { font-size: clamp(1.9rem, 5.4vw, 2.9rem); letter-spacing: .02em; }
 .belt img { border-radius: 24px; border: 1px solid var(--line); background: var(--card); box-shadow: 0 12px 30px rgb(0 0 0 / .14); }
 .belt span { display: block; margin-top: 10px; font-size: .88rem; color: var(--sub); text-align: center; white-space: nowrap; }
 @media (prefers-reduced-motion: no-preference) {
-  .belt ul { animation: drift 120s linear infinite; }
-  .belt ul.back { animation-direction: reverse; animation-duration: 140s; }
+  .belt ul { animation: drift 186s linear infinite; }
+  .belt ul.back { animation-direction: reverse; animation-duration: 228s; }
   .belt:hover ul, .belt:focus-within ul { animation-play-state: paused; }
   @keyframes drift { to { transform: translateX(calc(-50% - 11px)); } }
 }
@@ -208,41 +208,61 @@ footer a { display: inline-block; padding: 6px 0; }
   <div class="belt" tabindex="0" role="group" aria-label="鐘面一覽">
     <ul>
         <li><img src="assets/alishan.webp" alt="阿里山霧林鐘面" width="540" height="1174" loading="lazy"><span>阿里山霧林</span></li>
+        <li><img src="assets/kyoto.webp" alt="京都八坂塔鐘面" width="540" height="1174" loading="lazy"><span>京都八坂塔</span></li>
         <li><img src="assets/pagoda.webp" alt="龍虎塔鐘面" width="540" height="1174" loading="lazy"><span>龍虎塔</span></li>
         <li><img src="assets/lantern.webp" alt="山城天燈鐘面" width="540" height="1174" loading="lazy"><span>山城天燈</span></li>
+        <li><img src="assets/venice.webp" alt="威尼斯運河鐘面" width="540" height="1174" loading="lazy"><span>威尼斯運河</span></li>
         <li><img src="assets/harbor.webp" alt="港灣燈塔鐘面" width="540" height="1174" loading="lazy"><span>港灣燈塔</span></li>
         <li><img src="assets/taipei.webp" alt="台北 101鐘面" width="540" height="1174" loading="lazy"><span>台北 101</span></li>
+        <li><img src="assets/bigben.webp" alt="倫敦大笨鐘鐘面" width="540" height="1174" loading="lazy"><span>倫敦大笨鐘</span></li>
         <li><img src="assets/duoliang.webp" alt="多良車站鐘面" width="540" height="1174" loading="lazy"><span>多良車站</span></li>
         <li><img src="assets/nightmarket.webp" alt="夜市街景鐘面" width="540" height="1174" loading="lazy"><span>夜市街景</span></li>
+        <li><img src="assets/zermatt.webp" alt="雪山木屋鐘面" width="540" height="1174" loading="lazy"><span>雪山木屋</span></li>
         <li><img src="assets/onsen.webp" alt="溫泉湯屋鐘面" width="540" height="1174" loading="lazy"><span>溫泉湯屋</span></li>
         <li><img src="assets/shibuya.webp" alt="澀谷鐘面" width="540" height="1174" loading="lazy"><span>澀谷</span></li>
+        <li><img src="assets/yuanshan.webp" alt="圓山暮色鐘面" width="540" height="1174" loading="lazy"><span>圓山暮色</span></li>
         <li aria-hidden="true"><img src="assets/alishan.webp" alt="" width="540" height="1174" loading="lazy"><span>阿里山霧林</span></li>
+        <li aria-hidden="true"><img src="assets/kyoto.webp" alt="" width="540" height="1174" loading="lazy"><span>京都八坂塔</span></li>
         <li aria-hidden="true"><img src="assets/pagoda.webp" alt="" width="540" height="1174" loading="lazy"><span>龍虎塔</span></li>
         <li aria-hidden="true"><img src="assets/lantern.webp" alt="" width="540" height="1174" loading="lazy"><span>山城天燈</span></li>
+        <li aria-hidden="true"><img src="assets/venice.webp" alt="" width="540" height="1174" loading="lazy"><span>威尼斯運河</span></li>
         <li aria-hidden="true"><img src="assets/harbor.webp" alt="" width="540" height="1174" loading="lazy"><span>港灣燈塔</span></li>
         <li aria-hidden="true"><img src="assets/taipei.webp" alt="" width="540" height="1174" loading="lazy"><span>台北 101</span></li>
+        <li aria-hidden="true"><img src="assets/bigben.webp" alt="" width="540" height="1174" loading="lazy"><span>倫敦大笨鐘</span></li>
         <li aria-hidden="true"><img src="assets/duoliang.webp" alt="" width="540" height="1174" loading="lazy"><span>多良車站</span></li>
         <li aria-hidden="true"><img src="assets/nightmarket.webp" alt="" width="540" height="1174" loading="lazy"><span>夜市街景</span></li>
+        <li aria-hidden="true"><img src="assets/zermatt.webp" alt="" width="540" height="1174" loading="lazy"><span>雪山木屋</span></li>
         <li aria-hidden="true"><img src="assets/onsen.webp" alt="" width="540" height="1174" loading="lazy"><span>溫泉湯屋</span></li>
         <li aria-hidden="true"><img src="assets/shibuya.webp" alt="" width="540" height="1174" loading="lazy"><span>澀谷</span></li>
+        <li aria-hidden="true"><img src="assets/yuanshan.webp" alt="" width="540" height="1174" loading="lazy"><span>圓山暮色</span></li>
     </ul>
     <ul class="back">
         <li><img src="assets/splitflap.webp" alt="車站翻牌鐘面" width="540" height="1174" loading="lazy"><span>車站翻牌</span></li>
+        <li><img src="assets/hoian.webp" alt="會安古鎮鐘面" width="540" height="1174" loading="lazy"><span>會安古鎮</span></li>
         <li><img src="assets/metro-tw.webp" alt="捷運站鐘面" width="540" height="1174" loading="lazy"><span>捷運站</span></li>
         <li><img src="assets/walk.webp" alt="小綠人鐘面" width="540" height="1174" loading="lazy"><span>小綠人</span></li>
+        <li><img src="assets/redbridge.webp" alt="霧港紅橋鐘面" width="540" height="1174" loading="lazy"><span>霧港紅橋</span></li>
         <li><img src="assets/nixie.webp" alt="輝光管鐘面" width="540" height="1174" loading="lazy"><span>輝光管</span></li>
         <li><img src="assets/vinyl.webp" alt="黑膠唱盤鐘面" width="540" height="1174" loading="lazy"><span>黑膠唱盤</span></li>
+        <li><img src="assets/otaru.webp" alt="小樽運河鐘面" width="540" height="1174" loading="lazy"><span>小樽運河</span></li>
         <li><img src="assets/bubble-tea.webp" alt="珍珠奶茶鐘面" width="540" height="1174" loading="lazy"><span>珍珠奶茶</span></li>
         <li><img src="assets/flip.webp" alt="翻頁鐘鐘面" width="540" height="1174" loading="lazy"><span>翻頁鐘</span></li>
+        <li><img src="assets/towerbridge.webp" alt="倫敦塔橋鐘面" width="540" height="1174" loading="lazy"><span>倫敦塔橋</span></li>
         <li><img src="assets/fan-dial.webp" alt="扇形盤鐘面" width="540" height="1174" loading="lazy"><span>扇形盤</span></li>
+        <li><img src="assets/sunmoon.webp" alt="日月潭鐘面" width="540" height="1174" loading="lazy"><span>日月潭</span></li>
         <li aria-hidden="true"><img src="assets/splitflap.webp" alt="" width="540" height="1174" loading="lazy"><span>車站翻牌</span></li>
+        <li aria-hidden="true"><img src="assets/hoian.webp" alt="" width="540" height="1174" loading="lazy"><span>會安古鎮</span></li>
         <li aria-hidden="true"><img src="assets/metro-tw.webp" alt="" width="540" height="1174" loading="lazy"><span>捷運站</span></li>
         <li aria-hidden="true"><img src="assets/walk.webp" alt="" width="540" height="1174" loading="lazy"><span>小綠人</span></li>
+        <li aria-hidden="true"><img src="assets/redbridge.webp" alt="" width="540" height="1174" loading="lazy"><span>霧港紅橋</span></li>
         <li aria-hidden="true"><img src="assets/nixie.webp" alt="" width="540" height="1174" loading="lazy"><span>輝光管</span></li>
         <li aria-hidden="true"><img src="assets/vinyl.webp" alt="" width="540" height="1174" loading="lazy"><span>黑膠唱盤</span></li>
+        <li aria-hidden="true"><img src="assets/otaru.webp" alt="" width="540" height="1174" loading="lazy"><span>小樽運河</span></li>
         <li aria-hidden="true"><img src="assets/bubble-tea.webp" alt="" width="540" height="1174" loading="lazy"><span>珍珠奶茶</span></li>
         <li aria-hidden="true"><img src="assets/flip.webp" alt="" width="540" height="1174" loading="lazy"><span>翻頁鐘</span></li>
+        <li aria-hidden="true"><img src="assets/towerbridge.webp" alt="" width="540" height="1174" loading="lazy"><span>倫敦塔橋</span></li>
         <li aria-hidden="true"><img src="assets/fan-dial.webp" alt="" width="540" height="1174" loading="lazy"><span>扇形盤</span></li>
+        <li aria-hidden="true"><img src="assets/sunmoon.webp" alt="" width="540" height="1174" loading="lazy"><span>日月潭</span></li>
     </ul>
   </div>
 </section>
